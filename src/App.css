@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red: #A02424;
+  --color-green: #A2AF91;
+  --color-cream: #E7E5DA;
+  --color-greentext: #004830;
+  --color-greenold: #3f5739;
+
+  --font-ribbon: "Ribbon", cursive;
+  --font-prompt: "Prompt", sans-serif;
+  --font-family-great-vibes: "GreatVibes", cursive;
+}
+
+@plugin "daisyui";
