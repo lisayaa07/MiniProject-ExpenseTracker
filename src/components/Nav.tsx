@@ -3,48 +3,36 @@ import {
   CurrencyCircleDollar,
   HouseLine,
   List,
-
 } from "phosphor-react";
 
 import "../App.css";
 
 function Nav() {
- 
-
   return (
-    <nav className="w-full bg-red dark:bg-gray-900 px-6 py-4 flex items-center justify-between">
-      <div className="text-white text-xl font-bold flex items-center gap-2">
+    <div className="fab fixed bottom-6 right-6 z-50">
+  
+      <div
+        tabIndex={0}
+        role="button"
+        className="btn btn-lg btn-circle bg-red text-white"
+      >
         <CurrencyCircleDollar size={24} weight="fill" />
-        Expense
       </div>
 
-      <div className="flex gap-6 items-center">
-        <NavLink
-          to="/"
-          className={({ isActive }) =>
-            `flex items-center gap-2 text-white ${
-              isActive ? "font-semibold" : ""
-            }`
-          }
-        >
-          <HouseLine size={24} weight="fill" />
-          Home
-        </NavLink>
 
-        <NavLink
-          to="/list"
-          className={({ isActive }) =>
-            `flex items-center gap-2 text-white ${
-              isActive ? "font-semibold" : ""
-            }`
-          }
-        >
-          <List size={24} />
-          List
-        </NavLink>
+      <NavLink to="/">
+        <button className="btn btn-lg btn-circle bg-cream text-black">
+          <HouseLine size={20} weight="fill" />
+        </button>
+      </NavLink>
 
-      </div>
-    </nav>
+
+      <NavLink to="/list">
+        <button className="btn btn-lg btn-circle bg-cream text-black">
+          <List size={20} />
+        </button>
+      </NavLink>
+    </div>
   );
 }
 

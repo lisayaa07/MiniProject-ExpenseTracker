@@ -1,5 +1,7 @@
 import Nav from "./components/Nav";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+
 
 // import {List} from "phosphor-react";
 import type { Transaction } from "./App";
@@ -12,9 +14,10 @@ type Props = {
 
 
 function Home({ onAdd, transactions }: Props) {
+const [error, setError] = useState("");
 
    const navigate = useNavigate();
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
 
   const formData = new FormData(e.currentTarget);
@@ -25,7 +28,20 @@ function Home({ onAdd, transactions }: Props) {
   const type = formData.get("type") as "income" | "expense" | "saving";
   const date = formData.get("date") as string;
 
-  if (!title || !amount) return;
+ 
+  const missingFields: string[] = [];
+
+  if (!title) missingFields.push("ชื่อรายการ");
+  if (!amount) missingFields.push("จำนวนเงิน");
+  if (!type) missingFields.push("ประเภท");
+  if (!date) missingFields.push("วันที่");
+
+  if (missingFields.length > 0) {
+    setError(`คุณยังไม่ได้กรอก ${missingFields.join(" , ")}`);
+    return;
+  }
+
+
 
   onAdd({
     id: Date.now(),
@@ -60,7 +76,7 @@ const balance = totalIncome - totalExpense - totalSaving;
       <Nav />
 
  
-   <header>
+   <header >
       <div className=" max-w-6xl mx-auto p-6 mb-2 ">
         <div className="grid min-[600px]:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
 
@@ -91,8 +107,8 @@ const balance = totalIncome - totalExpense - totalSaving;
 
 
 
-  
-      <form className=" max-w-6xl mx-auto p-6" onSubmit={handleSubmit}>
+    {/* //noValidate ไม่ต้องตรวจ required */}
+      <form className=" max-w-6xl mx-auto p-6" onSubmit={handleSubmit} noValidate>
 
         <div className = "bg-red rounded-lg " >
         <div className=" max-w-6xl mx-auto p-6  text-cream ">
@@ -156,10 +172,17 @@ const balance = totalIncome - totalExpense - totalSaving;
             >
               บันทึก
             </button>
+            {error && (
+                <p className="mt-3 text-white text-sm text-center">
+                  {error}
+                </p>
+              )}
 
           </div>
           </div>
       </form>
+
+
     </>
   );
 }

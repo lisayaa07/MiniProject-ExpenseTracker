@@ -3,15 +3,15 @@ import {Smiley,SmileySad,Heart,Trash} from "phosphor-react";
 import type { Transaction } from "./App";
 import { useState } from "react";
 
-
-
-
   type Props = {
     transactions: Transaction[];
     onDelete: (id: number) => void;
   };
 
   function List({ transactions, onDelete }: Props) {
+    const [openConfirm, setOpenConfirm] = useState(false);
+    const [deleteId, setDeleteId] = useState<number | null>(null);
+
     const [typeFilter, setTypeFilter] = useState<
     "all" | "income" | "expense" | "saving"
   >("all");
@@ -106,7 +106,7 @@ import { useState } from "react";
      <h2 className="mb-2 text-2xl text-white">รายการ</h2>
 
    {filteredTransactions.length === 0 ? (
-  <div className="text-center text-white py-6">
+  <div className="text-center text-white py-6 ">
     ไม่มีรายการ
   </div>
 ) : (
@@ -150,12 +150,50 @@ import { useState } from "react";
             {t.amount} ฿
           </span>
 
-          <button
-            onClick={() => onDelete(t.id)}
-            className="text-gray-400 hover:text-red"
-          >
-            <Trash size={18} />
-          </button>
+            <button
+              onClick={() => {
+                setDeleteId(t.id);
+                setOpenConfirm(true);
+              }}
+              className="text-gray-400 hover:text-red"
+            >
+              <Trash size={18} />
+            </button>
+            {openConfirm && (
+              <dialog className="modal modal-open">
+                <div className="modal-box bg-red text-white">
+                  <h3 className="font-bold text-lg">ยืนยันการลบ</h3>
+                  <p className="py-4">
+                    คุณแน่ใจหรือไม่ว่าต้องการลบรายการนี้?
+                  </p>
+
+                  <div className="modal-action">
+                    <button
+                      className="btn btn-error"
+                      onClick={() => {
+                        if (deleteId !== null) {
+                          onDelete(deleteId);
+                        }
+                        setOpenConfirm(false);
+                        setDeleteId(null);
+                      }}
+                    >
+                      ลบ
+                    </button>
+
+                    <button
+                      className="btn"
+                      onClick={() => {
+                        setOpenConfirm(false);
+                        setDeleteId(null);
+                      }}
+                    >
+                      ยกเลิก
+                    </button>
+                  </div>
+                </div>
+              </dialog>
+            )}
         </div>
       </div>
     );
