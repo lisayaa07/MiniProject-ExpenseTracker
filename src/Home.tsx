@@ -1,9 +1,6 @@
 import Nav from "./components/Nav";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-
-
-// import {List} from "phosphor-react";
 import type { Transaction } from "./App";
 
 type Props = {
@@ -73,6 +70,7 @@ const balance = totalIncome - totalExpense - totalSaving;
 
   return (
     <>
+    
       <Nav />
 
  
@@ -86,7 +84,7 @@ const balance = totalIncome - totalExpense - totalSaving;
           </div>
 
 
-          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center text-black">
+          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center text-text-main">
             <h2 className="text-6xl">{totalIncome} ฿</h2>
             <p className="text-xl">รายได้ทั้งหมด</p>
           </div>
@@ -96,7 +94,7 @@ const balance = totalIncome - totalExpense - totalSaving;
             <p className="text-xl" >รายจ่ายทั้งหมด</p>
           </div>
 
-          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center text-black">
+          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center text-text-main">
             <h2 className="text-6xl">{totalSaving} ฿</h2>
             <p className="text-xl">เงินเก็บทั้งหมด</p>
           </div>
@@ -116,7 +114,17 @@ const balance = totalIncome - totalExpense - totalSaving;
              <h1 className="text-xl font-bold mb-2">
                 เพิ่มรายการ
             </h1>
-            <input name="date" type="date" className="input border p-2 rounded-lg text-black" required />
+            <input
+              name="date"
+              type="date"
+              required
+              className="
+                border p-2 rounded-lg
+                bg-white text-black border-gray-300
+                dark:bg-gray-800 dark:text-white dark:border-gray-600
+                focus:outline-none
+              "
+            />
           </div>
           <label className="block mb-1">
             ชื่อรายการ 
@@ -126,8 +134,15 @@ const balance = totalIncome - totalExpense - totalSaving;
             type="text"
             placeholder="เช่น ค่าข้าว, เงินเดือน"
             required
-            className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red transition-all text-black"
+            className="
+              w-full px-4 py-2 rounded-lg
+              bg-gray-50 text-black border border-gray-200
+              dark:bg-gray-800 dark:text-white dark:border-gray-600
+              focus:outline-none focus:ring-2 focus:ring-red
+              transition-all
+            "
           />
+
         </div>
         <div className="grid lg:grid-cols-2 max-w-6xl gap-6 mx-auto p-6  text-cream">
           <div>
@@ -135,11 +150,18 @@ const balance = totalIncome - totalExpense - totalSaving;
               จำนวนเงิน
             </label>
              <input
-             name="amount"
-             type="number"
-             required
-            className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red transition-all text-black"
-          />
+                name="amount"
+                type="number"
+                required
+                className="
+                  w-full px-4 py-2 rounded-lg
+                  bg-gray-50 text-black border border-gray-200
+                  dark:bg-gray-800 dark:text-white dark:border-gray-600
+                  focus:outline-none focus:ring-2 focus:ring-red
+                  transition-all
+                "
+/>
+
           </div>
 
           <div>
@@ -173,9 +195,13 @@ const balance = totalIncome - totalExpense - totalSaving;
               บันทึก
             </button>
             {error && (
-                <p className="mt-3 text-white text-sm text-center">
-                  {error}
-                </p>
+              <div role="alert" className="alert alert-warning mt-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span>{error}</span>
+                  </div>
+        
               )}
 
           </div>

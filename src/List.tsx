@@ -47,21 +47,32 @@ import { useState } from "react";
         <header className="max-w-sm p-3 mb-4 mx-auto">
             <div className="grid grid-cols-2 gap-2 ">
                 <div>
-                    <select
-                        className="border p-2 rounded-lg w-full"
-                        value={typeFilter}
-                        onChange={(e) =>
-                          setTypeFilter(e.target.value as "all" | "income" | "expense" | "saving")
-                        }
-                      >
-                        <option value="all">ทั้งหมด</option>
-                        <option value="income">รายรับ</option>
-                        <option value="expense">รายจ่าย</option>
-                        <option value="saving">เงินออม</option>
-                      </select>
+                   <select
+                      className="
+                        border p-2 rounded-lg w-full
+                        bg-white text-black border-gray-300
+                        dark:bg-gray-800 dark:text-white dark:border-gray-600
+                        focus:outline-none focus:ring-2 focus:ring-red
+                      "
+                      value={typeFilter}
+                      onChange={(e) =>
+                        setTypeFilter(
+                          e.target.value as "all" | "income" | "expense" | "saving"
+                        )
+                      }
+                    >
+                      <option value="all">ทั้งหมด</option>
+                      <option value="income">รายรับ</option>
+                      <option value="expense">รายจ่าย</option>
+                      <option value="saving">เงินออม</option>
+                    </select>
+
 
                 </div>
-                <div className="border p-2 rounded-lg w-full">
+                <div className="border p-2 rounded-lg
+                    bg-white text-black border-gray-300
+                    dark:bg-gray-800 dark:text-white dark:border-gray-600
+                    focus:outline-none w-full">
                     <input
                         type="date"
                         className="w-full"
@@ -82,7 +93,7 @@ import { useState } from "react";
           </div>
 
 
-          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center text-gray-800">
+          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center  text-text-main">
             <h2 className="text-6xl">{totalIncome} ฿</h2>
             <p className="text-xl">รายได้ทั้งหมด</p>
           </div>
@@ -92,7 +103,7 @@ import { useState } from "react";
             <p className="text-xl" >รายจ่ายทั้งหมด</p>
           </div>
 
-          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center text-gray-800">
+          <div className=" p-4 h-50 bg-cream rounded-lg flex flex-col items-center justify-center text-center  text-text-main">
             <h2 className="text-6xl">{totalSaving} ฿</h2>
             <p className="text-xl">เงินเก็บทั้งหมด</p>
           </div>

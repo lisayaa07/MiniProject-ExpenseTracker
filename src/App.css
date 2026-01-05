@@ -1,15 +1,49 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
+/* 1. กำหนดตัวแปรสีใน Layer Base เพื่อให้สลับค่าได้ */
+@layer base {
+  :root {
+    /* โหมดปกติ (Light) */
+    --color-red: #A02424;
+    --color-green: #A2AF91;
+    --color-cream: #E7E5DA;
+    --color-greentext: #004830;
+    --color-greenold: #3f5739;
+    
+    /* สีตัวอักษรพื้นฐาน (สร้างเพิ่มเพื่อให้มองเห็นในโหมดมืด) */
+    --color-text-main: #000000; 
+    --color-bg-main: #ffffff;
+  }
+
+  /* โหมดมืด (Dark) - ปรับสีให้มืดลงและตัวอักษรสว่างขึ้น */
+  [data-theme="dark"] {
+    --color-red: #A02424; /* ปรับแดงให้สว่างขึ้นนิดหน่อยให้อ่านง่ายบนพื้นดำ */
+    --color-green: #4ade80;
+    --color-cream: #1f2937; /* เปลี่ยนสีครีมเป็นสีเทาเข้ม */
+    --color-greentext: #a7f3d0;
+    --color-greenold: #86efac;
+
+    /* สีตัวอักษรสำหรับโหมดมืด */
+    --color-text-main: #E7E5DA; /* ตัวอักษรสีครีม */
+    --color-bg-main: #0f172a;
+  }
+  [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+}
+
+/* 2. เชื่อมตัวแปรเข้ากับ Tailwind Theme */
 @theme {
-  --color-red: #A02424;
-  --color-green: #A2AF91;
-  --color-cream: #E7E5DA;
-  --color-greentext: #004830;
-  --color-greenold: #3f5739;
+  --color-red: var(--color-red);
+  --color-green: var(--color-green);
+  --color-cream: var(--color-cream);
+  --color-greentext: var(--color-greentext);
+  --color-greenold: var(--color-greenold);
+  
+  --color-text-main: var(--color-text-main);
 
   --font-ribbon: "Ribbon", cursive;
   --font-prompt: "Prompt", sans-serif;
   --font-family-great-vibes: "GreatVibes", cursive;
 }
-
-@plugin "daisyui";
