@@ -121,8 +121,7 @@ const balance = totalIncome - totalExpense - totalSaving;
               className="
                 border p-2 rounded-lg
                 bg-white text-black border-gray-300
-                dark:bg-gray-800 dark:text-white dark:border-gray-600
-                focus:outline-none
+               
               "
             />
           </div>
@@ -137,9 +136,7 @@ const balance = totalIncome - totalExpense - totalSaving;
             className="
               w-full px-4 py-2 rounded-lg
               bg-gray-50 text-black border border-gray-200
-              dark:bg-gray-800 dark:text-white dark:border-gray-600
-              focus:outline-none focus:ring-2 focus:ring-red
-              transition-all
+             
             "
           />
 
@@ -156,9 +153,7 @@ const balance = totalIncome - totalExpense - totalSaving;
                 className="
                   w-full px-4 py-2 rounded-lg
                   bg-gray-50 text-black border border-gray-200
-                  dark:bg-gray-800 dark:text-white dark:border-gray-600
-                  focus:outline-none focus:ring-2 focus:ring-red
-                  transition-all
+                 
                 "
 />
 
@@ -206,7 +201,34 @@ const balance = totalIncome - totalExpense - totalSaving;
 
           </div>
           </div>
+
+     
       </form>
+      <div className="flex justify-center">
+
+   
+      <div className="hover-3d m-auto">
+  
+      <figure className="max-w-100 rounded-2xl">
+        <img src="https://i.pinimg.com/736x/f7/98/62/f79862fc0eff1cf5b40f1bf53e08dd5a.jpg" alt="3D card" />
+      </figure>
+
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+       <div></div>
+      <div></div>  
+      <div></div>  
+      </div>
+      
+    </div>
+   
 
 
     </>
